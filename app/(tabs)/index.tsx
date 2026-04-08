@@ -1,98 +1,106 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from "react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function DashboardScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.container}>
+      {/* HEADER SECTION (FLEX: 1) */}
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Smart Dashboard</Text>
+      </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* GRID SECTION (FLEX: 3) */}
+      <View style={styles.gridContainer}>
+        <View style={styles.row}>
+          <View style={[styles.box, { backgroundColor: "#3498db" }]}>
+            <Text style={styles.boxText}>Stats</Text>
+          </View>
+          <View style={[styles.box, { backgroundColor: "#2ecc71" }]}>
+            <Text style={styles.boxText}>Health</Text>
+          </View>
+        </View>
+
+        <View style={styles.row}>
+          <View style={[styles.box, { backgroundColor: "#e67e22" }]}>
+            <Text style={styles.boxText}>Tasks</Text>
+          </View>
+          <View style={[styles.boxabsolute, { backgroundColor: "#9b59b6" }]}>
+            <Text style={styles.boxText}>Settings</Text>
+          </View>
+        </View>
+      </View>
+
+      {/* FOOTER SECTION (ABSOLUTE POSITION) */}
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>v1.0.4 Online</Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1, // Full screen
+    backgroundColor: "#f3d0d0",
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  header: {
+    flex: 1, // Ngambil 1 bagian dari total flex
+    justifyContent: "center",
+    alignItems: "center",
+    borderBottomWidth: 1,
+    borderColor: "#333",
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  headerTitle: {
+    color: "#1b1919",
+    fontSize: 28,
+    fontWeight: "bold",
+  },
+  gridContainer: {
+    flex: 4, // Ngambil porsi lebih besar
+    padding: 20,
+    justifyContent: "space-around",
+  },
+  row: {
+    flexDirection: "row", // Sejajar kiri ke kanan
+    justifyContent: "space-between", // Jarak antar box
+    alignContent: "flex-start", // Pastikan box tetap di bawah
+  },
+  box: {
+    width: "45%",
+    height: 150,
+    borderRadius: 20,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 5, // Shadow Android
+  },
+  boxabsolute: {
+    width: "25%",
+    height: 150,
+    borderRadius: 70,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 5, // Shadow Android
+    position: "absolute",
+    top: -30,
+    right: -15,
+  },
+  boxText: {
+    color: "#fff",
+    fontWeight: "bold",
+  },
+  footer: {
+    flex: 1, //
+    position: "fixed", // Buat footer tetap di posisi
+    // position: "absolute", // Buat footer tetap di posisi
+    bottom: 20,
+    right: 20,
+    borderTopWidth: 1,
+    borderColor: "#0c0c0c",
+  },
+  footerText: {
+    color: "#3498db",
+    fontSize: 20,
+    //posisi teks di tengah, tapi karena posisi footer fixed, kita bisa gunakan textAlign untuk memastikan teks tetap di tengah
+    textAlign: "center",
+    fontStyle: "italic",
   },
 });
